@@ -1,0 +1,17 @@
+name: Timing tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v test_cues
+      - name: Check the JSON command
+        run: |
+          actual="$(printf '%s' '{"row":{"start_ms":50,"duration_ms":200}}' | python3 -B -m cue_tools time_range)"
+          test "$actual" = '[0.05, 0.25]'
