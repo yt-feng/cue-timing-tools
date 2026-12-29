@@ -2,7 +2,7 @@
 
 A small Python library and JSON command for working with timed media. It
 uses the Python standard library and operates on numbers and strings.
-All examples and tests use synthetic inputs.
+All bundled examples and offline tests use synthetic inputs.
 
 ## Quick start
 
@@ -40,3 +40,22 @@ Time arguments use seconds unless stated otherwise. Character widths are an
 approximation. For precise line fitting, measure the final typeface separately.
 
 Run `python3 -B -m unittest -v test_cues` for unit tests.
+
+## Compatibility checks
+
+Run `python3 -B -m unittest test_compatibility test_contracts` to test the adapter
+offline. The separate Compatibility workflow reads approved examples from a
+single-repository GitHub App installation per profile. It checks the default
+branch, selected branch heads and same-repository pull requests. It ignores
+forks. Input files are data only. No external code runs, and the job keeps no
+private files, caches or artifacts.
+
+The owner can preview on the default branch or select `record` to add a check
+to each tested revision. Each check covers only the selected library interface.
+A changed reference fragment requires review. Identical results are not posted
+twice. Scheduled checks require the repository variable `CONTRACT_CHECKS` to
+equal `enabled`. Store each profile's client ID, private key, repository name,
+numeric ID and JSON specification in repository secrets. Do not commit fixtures.
+
+The adapter compares playback positions with a second interval traversal.
+It samples both sides of each hold and checks the clip boundaries.
